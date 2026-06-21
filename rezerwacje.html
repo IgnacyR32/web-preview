@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezerwacje — SiSi Wrocław</title>
+  <meta name="description" content="Zarezerwuj stolik w SiSi Wrocław. Rezerwacje online na piątki, soboty i niedzielne wydarzenia. Odpowiedź w ciągu 24 godzin.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Rezerwacje — SiSi Wrocław">
+  <meta property="og:description" content="Zarezerwuj stolik online. Odpowiadamy w ciągu 24 godzin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <link rel="canonical" href="https://sisiwroclaw.pl/rezerwacje.html">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Przejdź do treści</a>
+  <div id="nav-placeholder"></div>
+
+  <main id="main" class="form-page">
+    <div class="container" style="max-width:720px">
+
+      <!-- SUCCESS STATE (shown on submit) -->
+      <div class="success-container" role="alert" aria-live="polite" tabindex="-1">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <h2>Dziękujemy za rezerwację!</h2>
+        <p>Skontaktujemy się wkrótce — do zobaczenia w SiSi.</p>
+      </div>
+
+      <!-- FORM CONTAINER -->
+      <div class="form-container">
+        <div class="form-intro">
+          <span class="section-label">Stolik</span>
+          <h1 style="font-size:40px;line-height:48px;margin-bottom:16px;">Rezerwacje</h1>
+          <p class="section-body" style="margin-bottom:0">Wypełnij formularz, a odezwiemy się w ciągu 24 godzin, aby potwierdzić rezerwację. Minimalny skład grupy na stolik to 4 osoby.</p>
+        </div>
+
+        <form id="reservation-form" novalidate aria-label="Formularz rezerwacji stolika">
+
+          <!-- IMIĘ I NAZWISKO -->
+          <div class="form-group">
+            <label for="name">Imię i nazwisko <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              minlength="3"
+              aria-required="true"
+              placeholder=" "
+            >
+          </div>
+
+          <!-- EMAIL I TELEFON (2 kolumny) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Adres e-mail <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                aria-required="true"
+                placeholder=" "
+              >
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                required
+                pattern="[0-9+\s\-()]{7,}"
+                aria-required="true"
+                placeholder=" "
+              >
+            </div>
+          </div>
+
+          <!-- DATA I GODZINA -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Data <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
+              <input
+                type="date"
+                id="date"
+                name="date"
+                required
+                aria-required="true"
+                min="2026-06-21"
+              >
+            </div>
+            <div class="form-group">
+              <label for="time">Godzina <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
+              <select id="time" name="time" required aria-required="true">
+                <option value="">— wybierz —</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+                <option value="23:00">23:00</option>
+                <option value="00:00">00:00</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- LICZBA OSÓB -->
+          <div class="form-group">
+            <label for="guests">Liczba osób <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
+            <select id="guests" name="guests" required aria-required="true">
+              <option value="">— wybierz —</option>
+              <option value="4">4 osoby</option>
+              <option value="5">5 osób</option>
+              <option value="6">6 osób</option>
+              <option value="7">7 osób</option>
+              <option value="8">8 osób</option>
+              <option value="9">9 osób</option>
+              <option value="10+">10 lub więcej</option>
+            </select>
+          </div>
+
+          <!-- WYDARZENIE -->
+          <div class="form-group">
+            <label for="event">Wydarzenie (opcjonalnie)</label>
+            <select id="event" name="event">
+              <option value="">— brak / nie wiem —</option>
+              <option value="house-night-0712">House Night — 12 lipca</option>
+              <option value="techno-thursday-0716">Techno Thursday / VOYD — 16 lipca</option>
+              <option value="acoustic-0719">Live Acoustic + DJ — 19 lipca</option>
+              <option value="anniversary-0726">R32 Anniversary Night — 26 lipca</option>
+              <option value="summer-closing-0830">Summer Closing Party — 30 sierpnia</option>
+            </select>
+          </div>
+
+          <!-- UWAGI -->
+          <div class="form-group">
+            <label for="notes">Uwagi (opcjonalnie)</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="4"
+              placeholder="Urodziny, dieta, preferencje dotyczące stolika..."
+              aria-label="Dodatkowe uwagi do rezerwacji"
+            ></textarea>
+          </div>
+
+          <p class="form-note">
+            Pola oznaczone <span style="color:var(--color-accent)">*</span> są wymagane.
+            Minimalny skład grupy na stolik: 4 osoby. Odpiszemy w ciągu 24 godzin.
+          </p>
+
+          <button type="submit" class="btn-submit">
+            Wyślij rezerwację
+          </button>
+        </form>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div style="margin-top:80px;padding-top:48px;border-top:1px solid var(--color-border);">
+        <h2 style="font-size:20px;margin-bottom:24px;text-transform:uppercase;letter-spacing:0.06em">Alternatywny kontakt</h2>
+        <p class="section-body">Wolisz zadzwonić? Jesteśmy dostępni od czwartku do soboty w godzinach 16:00–22:00.</p>
+        <p style="margin-top:16px;font-size:18px;font-weight:600">
+          <a href="tel:+48710000000" style="color:var(--color-text)">+48 71 000 0000</a>
+        </p>
+        <p style="margin-top:8px;font-size:16px">
+          <a href="mailto:rezerwacje@sisiwroclaw.pl" style="color:var(--color-text-secondary)">rezerwacje@sisiwroclaw.pl</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="./js/main.js"></script>
+  <script>renderNav('rezerwacje');</script>
+  <script src="./js/pitch.js"></script>
+</body>
+</html>
