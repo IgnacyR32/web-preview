@@ -12,245 +12,162 @@
   <meta property="og:locale" content="pl_PL">
   <link rel="canonical" href="https://sisiwroclaw.pl/menu.html">
   <link rel="stylesheet" href="./css/style.css">
+  <script>window.tailwind={config:{theme:{extend:{colors:{accent:'#c9a84c','accent-h':'#e0b85a'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Przejdź do treści</a>
   <div id="nav-placeholder"></div>
 
-  <main id="main" class="menu-page">
-    <div class="container">
+  <main id="main">
 
-      <!-- PAGE HEADER -->
-      <div class="menu-intro">
+    <!-- PAGE HERO -->
+    <div class="relative overflow-hidden" style="height:44vh;min-height:300px;">
+      <img src="./img/bar-2.jpg" alt="Bar The Cork w SiSi Wrocław" class="absolute inset-0 w-full h-full object-cover" style="transform:scale(1.08)">
+      <div class="absolute inset-0" style="background:linear-gradient(to top,#0a0a0a 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.25) 100%)"></div>
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 h-full flex flex-col justify-end pb-12">
         <span class="section-label">The Cork Bar</span>
-        <h1 style="font-size:40px;line-height:48px;margin-bottom:16px;">Menu</h1>
-        <p class="section-body" style="margin-bottom:0">Pracujemy z naturalnymi winami od małych producentów, koktajlami tworzonymi od podstaw i selekcją spirytualiów, która traktuje smak poważnie.</p>
+        <h1 class="text-[clamp(2.4rem,6vw,4rem)] font-bold uppercase tracking-tight leading-tight">Menu</h1>
+        <p class="text-white/45 mt-2 text-sm max-w-md">Naturalne wina, koktajle od podstaw, selekcja spirytualiów. Karta zmienia się sezonowo.</p>
       </div>
+    </div>
 
-      <!-- KOKTAJLE AUTORSKIE -->
-      <div class="menu-category fade-in">
-        <h2 class="menu-category-header">Koktajle autorskie</h2>
+    <div class="max-w-[1280px] mx-auto px-6 py-16 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
 
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Neon Wrocław</p>
-            <p class="menu-item-desc">Gin, elderflower, tonic, ogórek, limonka</p>
+        <!-- KOKTAJLE -->
+        <div class="glass rounded-2xl p-7 md:p-9 gs-reveal">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a84c] mb-7">Koktajle autorskie</h2>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Neon Wrocław</p><p class="menu-item-desc">Gin, elderflower, tonic, ogórek, limonka</p></div>
+            <span class="menu-item-price">34 zł</span>
           </div>
-          <span class="menu-item-price">34 zł</span>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Złoty Szlak</p><p class="menu-item-desc">Bourbon, miód wrzosowy, sok z cytryny, angostura</p></div>
+            <span class="menu-item-price">38 zł</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">The Cork Spritz</p><p class="menu-item-desc">Naturalne wino białe, aperol, woda gazowana, pomarańcza</p></div>
+            <span class="menu-item-price">32 zł</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Midnight Smoke</p><p class="menu-item-desc">Mezcal, syrop agawowy, sok z limonki, chili</p></div>
+            <span class="menu-item-price">42 zł</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">SiSi Sour</p><p class="menu-item-desc">Vodka, marakuja, sok z cytryny, egg white foam</p></div>
+            <span class="menu-item-price">36 zł</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Dark Passage</p><p class="menu-item-desc">Rum agricole, kawa cold brew, likier kawowy, sól</p></div>
+            <span class="menu-item-price">40 zł</span>
+          </div>
         </div>
 
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Złoty Szlak</p>
-            <p class="menu-item-desc">Bourbon, miód wrzosowy, sok z cytryny, angostura</p>
+        <!-- WINA -->
+        <div class="glass rounded-2xl p-7 md:p-9 gs-reveal">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a84c] mb-7">Wina naturalne</h2>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Pét-Nat Bianco</p><p class="menu-item-desc">Musujące, świeże, lekko drożdżowe — Emilia-Romania</p></div>
+            <span class="menu-item-price">28 / 140 zł</span>
           </div>
-          <span class="menu-item-price">38 zł</span>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Orange Wine, Amphora</p><p class="menu-item-desc">Maseracja na skórkach, taniczne, złożone — Gruzja</p></div>
+            <span class="menu-item-price">32 / 160 zł</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Gamay Chillable Red</p><p class="menu-item-desc">Owocowe, lekkie, do schłodzenia — Beaujolais, Francja</p></div>
+            <span class="menu-item-price">26 / 130 zł</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Skin Contact Rosé</p><p class="menu-item-desc">Różowy z charakterem, suchy, mineralny — Morawy</p></div>
+            <span class="menu-item-price">28 / 138 zł</span>
+          </div>
+          <p class="text-[12px] text-white/25 mt-5 pt-5 border-t border-white/[0.05]">Ceny: kieliszek 100ml / butelka 750ml. Karta zmienia się sezonowo.</p>
         </div>
 
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">The Cork Spritz</p>
-            <p class="menu-item-desc">Naturalne wino białe, aperol, woda gazowana, pomarańcza</p>
+        <!-- SPIRITS -->
+        <div class="glass rounded-2xl p-7 md:p-9 gs-reveal">
+          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a84c] mb-7">Spirits &amp; Whisky</h2>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Hendrick's Gin</p><p class="menu-item-desc">Ogórek i róża, 41.4% — Scotland</p></div>
+            <span class="menu-item-price">28 zł / 5cl</span>
           </div>
-          <span class="menu-item-price">32 zł</span>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Bulleit Bourbon</p><p class="menu-item-desc">Wysoka zawartość żyta, wanilia, dąb — Kentucky</p></div>
+            <span class="menu-item-price">26 zł / 5cl</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">El Silencio Mezcal</p><p class="menu-item-desc">Dymny, ziemisty, 40% — Oaxaca, Meksyk</p></div>
+            <span class="menu-item-price">32 zł / 5cl</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Johnnie Walker Black Label</p><p class="menu-item-desc">Blend, 12 lat, wędzona śliwka — Scotland</p></div>
+            <span class="menu-item-price">24 zł / 5cl</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Diplomatico Reserva Exclusiva</p><p class="menu-item-desc">Rum premium, 12 lat, wanilia, karmel — Wenezuela</p></div>
+            <span class="menu-item-price">30 zł / 5cl</span>
+          </div>
+          <div class="menu-item">
+            <div><p class="menu-item-name">Belvedere Vodka</p><p class="menu-item-desc">Polska, żytnia, czysta lub z tonikiem</p></div>
+            <span class="menu-item-price">22 zł / 5cl</span>
+          </div>
         </div>
 
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Midnight Smoke</p>
-            <p class="menu-item-desc">Mezcal, syrop agawowy, sok z limonki, chili</p>
+        <!-- PIWA I NAPOJE -->
+        <div class="flex flex-col gap-8">
+          <div class="glass rounded-2xl p-7 md:p-9 gs-reveal">
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a84c] mb-7">Piwa rzemieślnicze</h2>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Browar Stu Mostów — WRCLW IPA</p><p class="menu-item-desc">India Pale Ale, 6.2% | 0.4l</p></div>
+              <span class="menu-item-price">22 zł</span>
+            </div>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Pinta — Atak Chmielu</p><p class="menu-item-desc">American Pale Ale, 5.0% | 0.5l</p></div>
+              <span class="menu-item-price">20 zł</span>
+            </div>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Browar Cuda — NEIPA</p><p class="menu-item-desc">New England IPA, tropikalne, 6.5% | 0.33l</p></div>
+              <span class="menu-item-price">24 zł</span>
+            </div>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Piwo bezalkoholowe</p><p class="menu-item-desc">Rotacja sezonowa | 0.33l</p></div>
+              <span class="menu-item-price">14 zł</span>
+            </div>
           </div>
-          <span class="menu-item-price">42 zł</span>
+          <div class="glass rounded-2xl p-7 md:p-9 gs-reveal">
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#c9a84c] mb-7">Napoje</h2>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Tonic / Woda gazowana / Niegazowana</p><p class="menu-item-desc">Fever-Tree | 0.25l</p></div>
+              <span class="menu-item-price">12 zł</span>
+            </div>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Cold Brew Kawa</p><p class="menu-item-desc">Parzona 18h, na lodzie | 0.3l</p></div>
+              <span class="menu-item-price">16 zł</span>
+            </div>
+            <div class="menu-item">
+              <div><p class="menu-item-name">Sok świeżo wyciskany</p><p class="menu-item-desc">Pomarańcza, jabłko lub mix | 0.25l</p></div>
+              <span class="menu-item-price">14 zł</span>
+            </div>
+          </div>
         </div>
 
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">SiSi Sour</p>
-            <p class="menu-item-desc">Vodka, marakuja, sok z cytryny, egg white foam</p>
-          </div>
-          <span class="menu-item-price">36 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Dark Passage</p>
-            <p class="menu-item-desc">Rum agricole, kawa cold brew, likier kawowy, sól</p>
-          </div>
-          <span class="menu-item-price">40 zł</span>
-        </div>
-      </div>
-
-      <!-- WINA NATURALNE -->
-      <div class="menu-category fade-in">
-        <h2 class="menu-category-header">Wina naturalne</h2>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Pét-Nat Bianco</p>
-            <p class="menu-item-desc">Musujące, świeże, lekko drożdżowe — Emilia-Romania, Włochy</p>
-          </div>
-          <span class="menu-item-price">28 / 140 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Orange Wine, Amphora</p>
-            <p class="menu-item-desc">Maseracja na skórkach, taniczne, złożone — Gruzja</p>
-          </div>
-          <span class="menu-item-price">32 / 160 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Gamay Chillable Red</p>
-            <p class="menu-item-desc">Owocowe, lekkie, do schłodzenia — Beaujolais, Francja</p>
-          </div>
-          <span class="menu-item-price">26 / 130 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Skin Contact Rosé</p>
-            <p class="menu-item-desc">Różowy z charakterem, suchy, mineralny — Morawy, Czechy</p>
-          </div>
-          <span class="menu-item-price">28 / 138 zł</span>
-        </div>
-
-        <p class="text-secondary" style="margin-top:16px">Ceny: kieliszek 100ml / butelka 750ml. Karta win zmienia się sezonowo.</p>
-      </div>
-
-      <!-- SPIRITS & WHISKY -->
-      <div class="menu-category fade-in">
-        <h2 class="menu-category-header">Spirits &amp; Whisky</h2>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Hendrick's Gin</p>
-            <p class="menu-item-desc">Ogórek i róża, 41.4% — Scotland</p>
-          </div>
-          <span class="menu-item-price">28 zł / 5cl</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Bulleit Bourbon</p>
-            <p class="menu-item-desc">Wysoka zawartość żyta, wanilia, dąb — Kentucky</p>
-          </div>
-          <span class="menu-item-price">26 zł / 5cl</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">El Silencio Mezcal</p>
-            <p class="menu-item-desc">Dymny, ziemisty, 40% — Oaxaca, Meksyk</p>
-          </div>
-          <span class="menu-item-price">32 zł / 5cl</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Johnnie Walker Black Label</p>
-            <p class="menu-item-desc">Blend, 12 lat, dymny, wędzona śliwka — Scotland</p>
-          </div>
-          <span class="menu-item-price">24 zł / 5cl</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Diplomatico Reserva Exclusiva</p>
-            <p class="menu-item-desc">Rum premium, 12 lat, wanilia, karmel — Wenezuela</p>
-          </div>
-          <span class="menu-item-price">30 zł / 5cl</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Belvedere Vodka</p>
-            <p class="menu-item-desc">Polska, żytnia, czysta lub z tonikiem</p>
-          </div>
-          <span class="menu-item-price">22 zł / 5cl</span>
-        </div>
-      </div>
-
-      <!-- PIWA RZEMIEŚLNICZE -->
-      <div class="menu-category fade-in">
-        <h2 class="menu-category-header">Piwa rzemieślnicze</h2>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Browar Stu Mostów — WRCLW IPA</p>
-            <p class="menu-item-desc">India Pale Ale, chmielowe, gorzkie — 6.2% | 0.4l</p>
-          </div>
-          <span class="menu-item-price">22 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Pinta — Atak Chmielu</p>
-            <p class="menu-item-desc">American Pale Ale, cytrusowe — 5.0% | 0.5l</p>
-          </div>
-          <span class="menu-item-price">20 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Browar Cuda — NEIPA</p>
-            <p class="menu-item-desc">New England IPA, tropikalne, mętne — 6.5% | 0.33l</p>
-          </div>
-          <span class="menu-item-price">24 zł</span>
-        </div>
-
-        <div class="menu-item" style="border-bottom:none">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Piwo bezalkoholowe</p>
-            <p class="menu-item-desc">Rotacja sezonowa — Pilsner Urquell 0.0 lub odpowiednik | 0.33l</p>
-          </div>
-          <span class="menu-item-price">14 zł</span>
-        </div>
-      </div>
-
-      <!-- NAPOJE BEZALKOHOLOWE -->
-      <div class="menu-category fade-in">
-        <h2 class="menu-category-header">Napoje</h2>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Tonic / Woda gazowana / Woda niegazowana</p>
-            <p class="menu-item-desc">Fever-Tree lub odpowiednik | 0.25l</p>
-          </div>
-          <span class="menu-item-price">12 zł</span>
-        </div>
-
-        <div class="menu-item">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Cold Brew Kawa</p>
-            <p class="menu-item-desc">Parzona 18h, podawana na lodzie | 0.3l</p>
-          </div>
-          <span class="menu-item-price">16 zł</span>
-        </div>
-
-        <div class="menu-item" style="border-bottom:none">
-          <div class="menu-item-left">
-            <p class="menu-item-name">Sok świeżo wyciskany</p>
-            <p class="menu-item-desc">Pomarańcza, jabłko lub mix owocowy | 0.25l</p>
-          </div>
-          <span class="menu-item-price">14 zł</span>
-        </div>
       </div>
 
       <!-- CTA -->
-      <div style="padding: 48px 0; border-top: 1px solid var(--color-border); text-align:center;">
-        <p class="section-body" style="margin:0 auto 32px; max-width:480px">Chcesz zarezerwować stolik i zamówić menu z wyprzedzeniem? Skontaktuj się z nami.</p>
-        <a href="rezerwacje.html" class="btn-cta btn-cta--large">Zarezerwuj stolik</a>
+      <div class="mt-16 pt-12 border-t border-white/[0.06] text-center gs-reveal">
+        <p class="text-white/45 mb-8 max-w-sm mx-auto leading-relaxed">Chcesz zarezerwować stolik i zamówić z wyprzedzeniem? Skontaktuj się z nami.</p>
+        <a href="rezerwacje.html" class="btn-cta">Zarezerwuj stolik</a>
       </div>
-
     </div>
   </main>
 
   <div id="footer-placeholder"></div>
 
-  <script src="./js/main.js"></script>
-  <script>renderNav('menu');</script>
-  <script src="./js/pitch.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="./js/main.js" defer></script>
+  <script defer>document.addEventListener('DOMContentLoaded', () => renderNav('menu'));</script>
+  <script src="./js/pitch.js" defer></script>
 </body>
 </html>

@@ -9,76 +9,75 @@
   <meta property="og:title" content="SiSi Wrocław — Klub muzyczny">
   <meta property="og:description" content="Muzyczna ewolucja w sercu Wrocławia. House, techno, jazz — każdy wieczór to nowa historia.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sisiwroclaw.pl/">
   <meta property="og:locale" content="pl_PL">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SiSi Wrocław">
   <meta name="twitter:description" content="Muzyczna ewolucja w sercu Wrocławia.">
   <link rel="canonical" href="https://sisiwroclaw.pl/">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "NightClub",
-    "name": "SiSi Wrocław",
-    "description": "Premium klub muzyczny w centrum Wrocławia",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ul. Świdnicka 1",
-      "addressLocality": "Wrocław",
-      "postalCode": "50-000",
-      "addressCountry": "PL"
-    },
-    "telephone": "+48710000000",
-    "email": "kontakt@sisiwroclaw.pl",
-    "openingHours": ["Fr 20:00-04:00", "Sa 20:00-04:00", "Su 18:00-01:00"],
-    "url": "https://sisiwroclaw.pl"
-  }
-  </script>
   <link rel="stylesheet" href="./css/style.css">
+  <script>window.tailwind={config:{theme:{extend:{colors:{accent:'#c9a84c','accent-h':'#e0b85a'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NightClub","name":"SiSi Wrocław","description":"Premium klub muzyczny w centrum Wrocławia","address":{"@type":"PostalAddress","streetAddress":"ul. Świdnicka 1","addressLocality":"Wrocław","postalCode":"50-000","addressCountry":"PL"},"telephone":"+48710000000","openingHours":["Fr 20:00-04:00","Sa 20:00-04:00","Su 18:00-01:00"],"url":"https://sisiwroclaw.pl"}</script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Przejdź do treści</a>
   <div id="nav-placeholder"></div>
 
   <main id="main">
 
     <!-- HERO -->
-    <section class="hero hero-section" aria-label="Sekcja główna">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-content">
-        <h1 class="hero-tagline">Serce Wrocławia<br>bije w SiSi</h1>
-        <p class="hero-sub">Muzyczna ewolucja — house, techno, jazz i muzyka na żywo</p>
-        <a href="rezerwacje.html" class="btn-cta btn-cta--large">Zarezerwuj stolik</a>
+    <section class="hero-section" aria-label="Strona główna SiSi Wrocław">
+      <div class="hero-bg" role="img" aria-label="Wnętrze klubu SiSi Wrocław"></div>
+      <div class="hero-overlay"></div>
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 pb-16 md:pb-28 w-full">
+        <span class="section-label hero-label">Klub muzyczny &middot; Wrocław od 2021</span>
+        <h1 class="hero-title text-[clamp(3rem,9vw,7rem)] font-bold uppercase leading-[0.92] tracking-tight mt-4 max-w-[820px]">
+          Serce<br>Wrocławia<br>bije w SiSi
+        </h1>
+        <p class="hero-sub text-white/50 text-base md:text-lg mt-6 max-w-[440px] leading-relaxed">
+          House, techno, jazz i muzyka na żywo.<br>Każdy wieczór to nowa historia.
+        </p>
+        <div class="hero-ctas flex flex-wrap gap-4 mt-9">
+          <a href="rezerwacje.html" class="btn-cta">Zarezerwuj stolik</a>
+          <a href="events.html" class="btn-cta btn-cta--outline">Program →</a>
+        </div>
       </div>
-      <div class="hero-scroll-hint" aria-hidden="true">Przewiń</div>
+      <div class="hero-scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2" aria-hidden="true">
+        <div class="w-px h-14 bg-gradient-to-b from-transparent via-white/20 to-transparent mx-auto"></div>
+      </div>
     </section>
 
-    <!-- SECTION 2: NADCHODZĄCE WYDARZENIA -->
-    <section class="section" aria-labelledby="events-heading">
-      <div class="container">
-        <span class="section-label">Program</span>
-        <h2 class="section-header" id="events-heading">Nadchodzące wydarzenia</h2>
+    <!-- NADCHODZĄCE WYDARZENIA -->
+    <section class="max-w-[1280px] mx-auto px-6 py-20 md:py-28" aria-labelledby="events-home-heading">
+      <div class="flex items-end justify-between mb-10 gs-reveal">
+        <div>
+          <span class="section-label">Najbliższe</span>
+          <h2 id="events-home-heading" class="text-3xl md:text-4xl font-bold uppercase tracking-tight leading-tight">
+            Nadchodzące<br class="hidden md:block">wydarzenia
+          </h2>
+        </div>
+        <a href="events.html" class="hidden md:block text-[11px] font-semibold text-white/35 hover:text-white uppercase tracking-[0.14em] transition-colors">
+          Pełny program →
+        </a>
+      </div>
 
-        <div class="event-strip fade-in">
-          <div class="event-date-block" aria-label="12 lipca">
+      <div class="glass rounded-2xl overflow-hidden gs-stagger">
+        <div class="event-strip">
+          <div class="event-date-block" aria-label="12 lipca 2026">
             <span class="event-day" aria-hidden="true">12</span>
             <span class="event-month" aria-hidden="true">LIP</span>
           </div>
           <div class="event-info">
-            <p class="event-name">House Night / DJ Marek</p>
+            <p class="event-name">House Night</p>
             <div class="event-meta">
               <span class="event-tag">House</span>
               <span class="event-time">22:00</span>
             </div>
+            <p class="text-[13px] text-white/35 mt-2">DJ Marek — rezydent SiSi od 2021. Deep house, afro house. Wejście: 30 zł.</p>
           </div>
-          <div class="event-actions">
-            <a href="rezerwacje.html" class="btn-rsvp" aria-label="RSVP na House Night 12 lipca">RSVP</a>
-          </div>
+          <div class="event-actions"><a href="rezerwacje.html" class="btn-rsvp" aria-label="RSVP na House Night 12 lipca">RSVP</a></div>
         </div>
-
-        <div class="event-strip fade-in">
-          <div class="event-date-block" aria-label="16 lipca">
+        <div class="event-strip">
+          <div class="event-date-block" aria-label="16 lipca 2026">
             <span class="event-day" aria-hidden="true">16</span>
             <span class="event-month" aria-hidden="true">LIP</span>
           </div>
@@ -88,14 +87,12 @@
               <span class="event-tag">Techno</span>
               <span class="event-time">23:00</span>
             </div>
+            <p class="text-[13px] text-white/35 mt-2">VOYD z Berlina — Berghain, Tresor. Industrialny techno. Wejście: 45 zł.</p>
           </div>
-          <div class="event-actions">
-            <a href="rezerwacje.html" class="btn-rsvp" aria-label="RSVP na Techno Thursday 16 lipca">RSVP</a>
-          </div>
+          <div class="event-actions"><a href="rezerwacje.html" class="btn-rsvp" aria-label="RSVP na Techno Thursday 16 lipca">RSVP</a></div>
         </div>
-
-        <div class="event-strip fade-in">
-          <div class="event-date-block" aria-label="19 lipca">
+        <div class="event-strip">
+          <div class="event-date-block" aria-label="19 lipca 2026">
             <span class="event-day" aria-hidden="true">19</span>
             <span class="event-month" aria-hidden="true">LIP</span>
           </div>
@@ -103,70 +100,95 @@
             <p class="event-name">Live Acoustic + DJ / The Cork Presents</p>
             <div class="event-meta">
               <span class="event-tag">Acoustic</span>
+              <span class="event-tag" style="color:rgba(255,255,255,0.35);border-color:rgba(255,255,255,0.12)">Live</span>
               <span class="event-time">20:00</span>
             </div>
+            <p class="text-[13px] text-white/35 mt-2">Duo akustyczne + set DJ-ski. Wejście wolne przy rezerwacji stolika.</p>
           </div>
-          <div class="event-actions">
-            <a href="rezerwacje.html" class="btn-rsvp" aria-label="RSVP na Live Acoustic 19 lipca">RSVP</a>
+          <div class="event-actions"><a href="rezerwacje.html" class="btn-rsvp" aria-label="RSVP na Live Acoustic 19 lipca">RSVP</a></div>
+        </div>
+      </div>
+      <div class="mt-8 text-center md:hidden">
+        <a href="events.html" class="text-[11px] font-semibold text-white/35 hover:text-white uppercase tracking-[0.14em] transition-colors">Pełny program →</a>
+      </div>
+    </section>
+
+    <!-- SPLIT: MUZYCZNA EWOLUCJA -->
+    <section class="max-w-[1280px] mx-auto px-6 pb-20 md:pb-28" aria-labelledby="about-home-heading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-24 items-center">
+        <div>
+          <span class="section-label gs-reveal">O SiSi</span>
+          <h2 id="about-home-heading" class="text-3xl md:text-[2.7rem] font-bold uppercase tracking-tight leading-[1.05] mb-7 gs-reveal">
+            Muzyczna<br>ewolucja
+          </h2>
+          <p class="text-white/50 leading-relaxed mb-4 gs-reveal">
+            SiSi nie zamknęło się w jednym gatunku. Od jazzu po berlińskie techno, od kwartetów po live band z pełnym nagłośnieniem — program budujemy wokół artystów, którzy mają coś do powiedzenia.
+          </p>
+          <p class="text-white/50 leading-relaxed mb-8 gs-reveal">
+            Nazwa pochodzi od noty muzycznej Si — siódmy stopień skali. Dwa razy, bo muzyka tu zawsze wraca do fundamentów, ale nigdy nie stoi w miejscu.
+          </p>
+          <div class="grid grid-cols-2 gap-5 pt-8 border-t border-white/[0.06] gs-stagger">
+            <div>
+              <p class="text-2xl font-bold text-[#c9a84c]">2021</p>
+              <p class="text-[12px] text-white/35 mt-1 uppercase tracking-widest">Rok otwarcia</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-[#c9a84c]">5+</p>
+              <p class="text-[12px] text-white/35 mt-1 uppercase tracking-widest">Gatunków</p>
+            </div>
           </div>
         </div>
-
-        <div style="margin-top: 48px;">
-          <a href="events.html" class="btn-cta">Pełny program →</a>
+        <div class="relative gs-image">
+          <img src="./img/interior-2.jpg" alt="Wnętrze SiSi Wrocław" loading="lazy" class="w-full h-[400px] md:h-[520px] object-cover rounded-2xl">
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/30 to-transparent pointer-events-none"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: MUZYCZNA EWOLUCJA -->
-    <section class="section" aria-labelledby="evolution-heading">
-      <div class="container">
-        <div class="section-evolution-grid">
-          <div class="evolution-text">
-            <span class="section-label">O nas</span>
-            <h2 class="section-header" id="evolution-heading">Muzyczna ewolucja</h2>
-            <p class="section-body">SiSi Wrocław to klub, który wierzy, że muzyka ewoluuje. Od jazzu do elektroniki, od akustyki do techno — każdy wieczór to nowa historia.</p>
-            <p class="section-body">Tworzymy przestrzeń, gdzie artyści i publiczność spotykają się na równych prawach, by wspólnie pisać kolejny rozdział wrocławskiej sceny muzycznej.</p>
-            <div style="margin-top: 32px;">
-              <a href="o-nas.html" class="btn-cta">Poznaj nas →</a>
-            </div>
+    <!-- THE CORK -->
+    <section class="pb-20 md:pb-28" aria-labelledby="cork-home-heading">
+      <div class="max-w-[1280px] mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-24 items-center">
+          <div class="md:order-last relative gs-image">
+            <img src="./img/bar-1.jpg" alt="Bar The Cork w SiSi Wrocław" loading="lazy" class="w-full h-[360px] md:h-[460px] object-cover rounded-2xl">
           </div>
-          <div class="evolution-highlights">
-            <div class="highlight-item fade-in">
-              <h3>House &amp; Techno</h3>
-              <p>Piątkowe i sobotnie noce pod znakiem energetycznej elektroniki. Rezydenci i goście z całej Polski i Europy.</p>
-            </div>
-            <div class="highlight-item fade-in">
-              <h3>Jazz &amp; Live</h3>
-              <p>Niedzielne popołudnia z muzyką na żywo. Kwartety, tria, solowe sety — zawsze z naciskiem na improwizację.</p>
-            </div>
-            <div class="highlight-item fade-in">
-              <h3>Acoustic Sessions</h3>
-              <p>Wczesne wieczory w środku tygodnia. Wino, rozmowa i muzyka, która nie krzyczy, ale mówi.</p>
-            </div>
+          <div>
+            <span class="section-label gs-reveal">Bar</span>
+            <h2 id="cork-home-heading" class="text-3xl md:text-[2.7rem] font-bold uppercase tracking-tight leading-[1.05] mb-7 gs-reveal">
+              The Cork
+            </h2>
+            <p class="text-white/50 leading-relaxed mb-4 gs-reveal">
+              Naturalne wina od małych producentów, autorskie koktajle tworzone od podstaw. Marek — 8 lat w najlepszych barach Polski — dba o każdy szczegół.
+            </p>
+            <p class="text-white/50 leading-relaxed mb-8 gs-reveal">
+              Ponad 12 ginów, 8 rumów, whisky z trzech kontynentów. Karta win zmienia się sezonowo.
+            </p>
+            <a href="menu.html" class="btn-cta gs-reveal">Zobacz menu →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: THE CORK -->
-    <section class="section" aria-labelledby="cork-heading">
-      <div class="container">
-        <span class="section-label">Bar</span>
-        <h2 class="section-header" id="cork-heading">The Cork</h2>
-        <p class="section-body fade-in">Nasz bar to osobna filozofia. Naturalne wina od małych producentów, koktajle autorstwa doświadczonego barmana i selekcja spirytualiów, która traktuje smak poważnie.</p>
-        <p class="section-body fade-in">Bez kompromisów w smaku, bez zbędnej ostentacji. Przyjdź na drinka — zostań na noc.</p>
-        <div style="margin-top: 32px;">
-          <a href="menu.html" class="btn-cta fade-in">Zobacz menu →</a>
-        </div>
+    <!-- PHOTO STRIP -->
+    <section class="max-w-[1280px] mx-auto px-6 pb-16" aria-hidden="true">
+      <div class="grid grid-cols-3 gap-3 gs-stagger">
+        <img src="./img/event-1.jpg"    alt="" class="w-full h-36 md:h-52 object-cover rounded-xl">
+        <img src="./img/interior-3.jpg" alt="" class="w-full h-36 md:h-52 object-cover rounded-xl">
+        <img src="./img/event-2.jpg"    alt="" class="w-full h-36 md:h-52 object-cover rounded-xl">
       </div>
     </section>
 
-    <!-- SECTION 5: CTA BANNER -->
-    <section class="section-cta-banner" aria-labelledby="cta-heading">
-      <div class="container">
-        <h2 id="cta-heading" class="fade-in">Zarezerwuj swoje miejsce</h2>
-        <p class="fade-in">Stoliki dostępne w każdy piątek i sobotę. Rezerwacje na 48 godzin przed wydarzeniem.</p>
-        <a href="rezerwacje.html" class="btn-cta btn-cta--large fade-in">Zarezerwuj stolik</a>
+    <!-- CTA BANNER -->
+    <section class="max-w-[1280px] mx-auto px-6 pb-20 md:pb-28">
+      <div class="glass rounded-3xl px-8 md:px-20 py-16 md:py-20 text-center gs-reveal">
+        <span class="section-label block text-center mb-3">Zarezerwuj</span>
+        <h2 class="text-3xl md:text-4xl font-bold uppercase tracking-tight mb-4">
+          Zarezerwuj swoje miejsce
+        </h2>
+        <p class="text-white/45 max-w-sm mx-auto leading-relaxed mb-10">
+          Stoliki limitowane — piątki, soboty i niedziele. Odpiszemy w ciągu 24 godzin.
+        </p>
+        <a href="rezerwacje.html" class="btn-cta px-10 py-4 text-[14px]">Zarezerwuj stolik</a>
       </div>
     </section>
 
@@ -174,8 +196,10 @@
 
   <div id="footer-placeholder"></div>
 
-  <script src="./js/main.js"></script>
-  <script>renderNav('index');</script>
-  <script src="./js/pitch.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="./js/main.js" defer></script>
+  <script defer>document.addEventListener('DOMContentLoaded', () => renderNav('index'));</script>
+  <script src="./js/pitch.js" defer></script>
 </body>
 </html>

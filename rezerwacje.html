@@ -4,179 +4,160 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rezerwacje — SiSi Wrocław</title>
-  <meta name="description" content="Zarezerwuj stolik w SiSi Wrocław. Rezerwacje online na piątki, soboty i niedzielne wydarzenia. Odpowiedź w ciągu 24 godzin.">
+  <meta name="description" content="Zarezerwuj stolik w SiSi Wrocław — piątki, soboty i niedziele. Odpiszemy w ciągu 24 godzin.">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Rezerwacje — SiSi Wrocław">
-  <meta property="og:description" content="Zarezerwuj stolik online. Odpowiadamy w ciągu 24 godzin.">
+  <meta property="og:description" content="Stolik w SiSi — wypełnij formularz, odezwiemy się w ciągu 24h.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
   <link rel="canonical" href="https://sisiwroclaw.pl/rezerwacje.html">
   <link rel="stylesheet" href="./css/style.css">
+  <script>window.tailwind={config:{theme:{extend:{colors:{accent:'#c9a84c','accent-h':'#e0b85a'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}}</script>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Przejdź do treści</a>
   <div id="nav-placeholder"></div>
 
-  <main id="main" class="form-page">
-    <div class="container" style="max-width:720px">
+  <main id="main">
+    <div class="max-w-[1280px] mx-auto px-6 pt-32 pb-24">
 
-      <!-- SUCCESS STATE (shown on submit) -->
-      <div class="success-container" role="alert" aria-live="polite" tabindex="-1">
-        <span class="success-icon" aria-hidden="true">✓</span>
-        <h2>Dziękujemy za rezerwację!</h2>
-        <p>Skontaktujemy się wkrótce — do zobaczenia w SiSi.</p>
-      </div>
+      <div class="max-w-[720px] mx-auto">
 
-      <!-- FORM CONTAINER -->
-      <div class="form-container">
-        <div class="form-intro">
-          <span class="section-label">Stolik</span>
-          <h1 style="font-size:40px;line-height:48px;margin-bottom:16px;">Rezerwacje</h1>
-          <p class="section-body" style="margin-bottom:0">Wypełnij formularz, a odezwiemy się w ciągu 24 godzin, aby potwierdzić rezerwację. Minimalny skład grupy na stolik to 4 osoby.</p>
+        <!-- HEADER -->
+        <div class="mb-14 gs-reveal">
+          <span class="section-label">Rezerwacje</span>
+          <h1 class="text-[clamp(2.6rem,6vw,4.2rem)] font-bold uppercase tracking-tight leading-[1.0] mb-5">
+            Zarezerwuj<br>swoje miejsce
+          </h1>
+          <p class="text-white/50 leading-relaxed max-w-md">
+            Stoliki dostępne piątek–sobota od 20:00 i niedziela od 18:00. Miejsca są limitowane — rezerwuj z wyprzedzeniem.
+          </p>
         </div>
 
-        <form id="reservation-form" novalidate aria-label="Formularz rezerwacji stolika">
+        <!-- SUCCESS STATE (hidden until form submit) -->
+        <div class="success-container" role="alert" aria-live="polite" tabindex="-1">
+          <span class="success-icon" aria-hidden="true">✓</span>
+          <h2 class="text-2xl font-bold uppercase tracking-tight mb-3">Gotowe!</h2>
+          <p class="text-white/55 leading-relaxed mb-2 max-w-xs">
+            Twoja rezerwacja dotarła do nas. Odezwiemy się w ciągu 24 godzin.
+          </p>
+          <p class="text-[12px] text-white/28 mt-6">
+            W razie pilnych spraw zadzwoń: <a href="tel:+48710000000" class="text-white/45 hover:text-white transition-colors">+48 71 000 0000</a>
+          </p>
+        </div>
 
-          <!-- IMIĘ I NAZWISKO -->
-          <div class="form-group">
-            <label for="name">Imię i nazwisko <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              autocomplete="name"
-              required
-              minlength="3"
-              aria-required="true"
-              placeholder=" "
-            >
-          </div>
+        <!-- FORM CONTAINER -->
+        <div class="form-container glass rounded-2xl p-7 md:p-10 gs-reveal">
+          <form id="reservation-form" novalidate>
 
-          <!-- EMAIL I TELEFON (2 kolumny) -->
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Adres e-mail <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                required
-                aria-required="true"
-                placeholder=" "
-              >
+            <!-- NAME + EMAIL -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Imię i nazwisko *</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Jan Kowalski" required>
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="jan@example.com" required>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="phone">Telefon <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                autocomplete="tel"
-                required
-                pattern="[0-9+\s\-()]{7,}"
-                aria-required="true"
-                placeholder=" "
-              >
-            </div>
-          </div>
 
-          <!-- DATA I GODZINA -->
-          <div class="form-row">
+            <!-- PHONE -->
             <div class="form-group">
-              <label for="date">Data <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
-              <input
-                type="date"
-                id="date"
-                name="date"
-                required
-                aria-required="true"
-                min="2026-06-21"
-              >
+              <label for="phone">Numer telefonu</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+48 600 000 000">
             </div>
+
+            <!-- DATE + TIME -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Data *</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="time">Godzina *</label>
+                <select id="time" name="time" required>
+                  <option value="" disabled selected>Wybierz godzinę</option>
+                  <option value="20:00">20:00</option>
+                  <option value="20:30">20:30</option>
+                  <option value="21:00">21:00</option>
+                  <option value="21:30">21:30</option>
+                  <option value="22:00">22:00</option>
+                  <option value="22:30">22:30</option>
+                  <option value="23:00">23:00</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- GUESTS -->
             <div class="form-group">
-              <label for="time">Godzina <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
-              <select id="time" name="time" required aria-required="true">
-                <option value="">— wybierz —</option>
-                <option value="20:00">20:00</option>
-                <option value="21:00">21:00</option>
-                <option value="22:00">22:00</option>
-                <option value="23:00">23:00</option>
-                <option value="00:00">00:00</option>
+              <label for="guests">Liczba gości *</label>
+              <select id="guests" name="guests" required>
+                <option value="" disabled selected>Wybierz liczbę osób</option>
+                <option value="1">1 osoba</option>
+                <option value="2">2 osoby</option>
+                <option value="3">3 osoby</option>
+                <option value="4">4 osoby</option>
+                <option value="5">5 osób</option>
+                <option value="6">6 osób</option>
+                <option value="7+">7+ osób</option>
               </select>
             </div>
+
+            <!-- EVENT TYPE -->
+            <div class="form-group">
+              <label for="event">Okazja</label>
+              <select id="event" name="event">
+                <option value="" selected>Wieczór bez okazji</option>
+                <option value="urodziny">Urodziny</option>
+                <option value="anniversary">Rocznica</option>
+                <option value="evnt">Impreza firmowa</option>
+                <option value="date">Randka</option>
+                <option value="other">Inne</option>
+              </select>
+            </div>
+
+            <!-- NOTES -->
+            <div class="form-group">
+              <label for="notes">Dodatkowe uwagi</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Np. alergie, preferencje miejsca, życzenia specjalne…" style="resize:vertical;min-height:88px;"></textarea>
+            </div>
+
+            <p class="form-note">
+              Pola oznaczone * są wymagane. Potwierdzenie rezerwacji wyślemy na podany adres e-mail. Nie pobieramy zaliczek — stolik jest gwarantowany na podstawie rezerwacji.
+            </p>
+
+            <button type="submit" class="btn-submit">Wyślij rezerwację</button>
+
+          </form>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="mt-14 pt-12 border-t border-white/[0.06] grid grid-cols-1 md:grid-cols-3 gap-8 gs-stagger">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/25 mb-3">Adres</p>
+            <p class="text-[14px] text-white/55 leading-relaxed">ul. Świdnicka 1<br>50-000 Wrocław</p>
           </div>
-
-          <!-- LICZBA OSÓB -->
-          <div class="form-group">
-            <label for="guests">Liczba osób <span aria-hidden="true" style="color:var(--color-accent)">*</span></label>
-            <select id="guests" name="guests" required aria-required="true">
-              <option value="">— wybierz —</option>
-              <option value="4">4 osoby</option>
-              <option value="5">5 osób</option>
-              <option value="6">6 osób</option>
-              <option value="7">7 osób</option>
-              <option value="8">8 osób</option>
-              <option value="9">9 osób</option>
-              <option value="10+">10 lub więcej</option>
-            </select>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/25 mb-3">Telefon</p>
+            <a href="tel:+48710000000" class="text-[14px] text-white/55 hover:text-white transition-colors">+48 71 000 0000</a>
           </div>
-
-          <!-- WYDARZENIE -->
-          <div class="form-group">
-            <label for="event">Wydarzenie (opcjonalnie)</label>
-            <select id="event" name="event">
-              <option value="">— brak / nie wiem —</option>
-              <option value="house-night-0712">House Night — 12 lipca</option>
-              <option value="techno-thursday-0716">Techno Thursday / VOYD — 16 lipca</option>
-              <option value="acoustic-0719">Live Acoustic + DJ — 19 lipca</option>
-              <option value="anniversary-0726">R32 Anniversary Night — 26 lipca</option>
-              <option value="summer-closing-0830">Summer Closing Party — 30 sierpnia</option>
-            </select>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/25 mb-3">Godziny otwarcia</p>
+            <p class="text-[14px] text-white/55 leading-relaxed">Pt–Sob: 20:00–04:00<br>Niedziela: 18:00–01:00</p>
           </div>
+        </div>
 
-          <!-- UWAGI -->
-          <div class="form-group">
-            <label for="notes">Uwagi (opcjonalnie)</label>
-            <textarea
-              id="notes"
-              name="notes"
-              rows="4"
-              placeholder="Urodziny, dieta, preferencje dotyczące stolika..."
-              aria-label="Dodatkowe uwagi do rezerwacji"
-            ></textarea>
-          </div>
-
-          <p class="form-note">
-            Pola oznaczone <span style="color:var(--color-accent)">*</span> są wymagane.
-            Minimalny skład grupy na stolik: 4 osoby. Odpiszemy w ciągu 24 godzin.
-          </p>
-
-          <button type="submit" class="btn-submit">
-            Wyślij rezerwację
-          </button>
-        </form>
       </div>
-
-      <!-- CONTACT INFO -->
-      <div style="margin-top:80px;padding-top:48px;border-top:1px solid var(--color-border);">
-        <h2 style="font-size:20px;margin-bottom:24px;text-transform:uppercase;letter-spacing:0.06em">Alternatywny kontakt</h2>
-        <p class="section-body">Wolisz zadzwonić? Jesteśmy dostępni od czwartku do soboty w godzinach 16:00–22:00.</p>
-        <p style="margin-top:16px;font-size:18px;font-weight:600">
-          <a href="tel:+48710000000" style="color:var(--color-text)">+48 71 000 0000</a>
-        </p>
-        <p style="margin-top:8px;font-size:16px">
-          <a href="mailto:rezerwacje@sisiwroclaw.pl" style="color:var(--color-text-secondary)">rezerwacje@sisiwroclaw.pl</a>
-        </p>
-      </div>
-
     </div>
   </main>
 
   <div id="footer-placeholder"></div>
 
-  <script src="./js/main.js"></script>
-  <script>renderNav('rezerwacje');</script>
-  <script src="./js/pitch.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="./js/main.js" defer></script>
+  <script defer>document.addEventListener('DOMContentLoaded', () => renderNav('rezerwacje'));</script>
+  <script src="./js/pitch.js" defer></script>
 </body>
 </html>

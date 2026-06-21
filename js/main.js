@@ -1,217 +1,222 @@
 'use strict';
 
-/* === NAV INJECTION === */
+/* === NAV + FOOTER INJECTION === */
 function renderNav(activePage) {
   const pages = [
-    { id: 'o-nas',       label: 'O nas',        href: 'o-nas.html' },
-    { id: 'events',      label: 'Wydarzenia',   href: 'events.html' },
-    { id: 'menu',        label: 'Menu',         href: 'menu.html' },
-    { id: 'rezerwacje',  label: 'Rezerwacje',   href: 'rezerwacje.html' },
+    { id: 'o-nas',      label: 'O nas',      href: 'o-nas.html' },
+    { id: 'events',     label: 'Wydarzenia', href: 'events.html' },
+    { id: 'menu',       label: 'Menu',       href: 'menu.html' },
+    { id: 'rezerwacje', label: 'Rezerwacje', href: 'rezerwacje.html' },
   ];
 
-  const links = pages
-    .map(p => {
-      const isActive = p.id === activePage;
-      return `<li><a href="${p.href}"${isActive ? ' class="active" aria-current="page"' : ''}>${p.label}</a></li>`;
-    })
-    .join('');
+  const desktopLinks = pages.map(p => `
+    <a href="${p.href}" class="text-[13px] font-medium tracking-wide transition-colors duration-200 ${p.id === activePage ? 'text-white' : 'text-white/45 hover:text-white'}" ${p.id === activePage ? 'aria-current="page"' : ''}>
+      ${p.label}
+    </a>`).join('');
 
-  const navHtml = `
-<nav aria-label="Nawigacja główna" id="main-nav">
-  <a href="index.html" class="logo" aria-label="SiSi Wrocław – strona główna">
-    <span class="si-white">Si</span><span class="si-gold">Si</span>
-  </a>
-  <ul class="nav-links" role="list">${links}</ul>
-  <button class="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otwórz menu">☰</button>
-</nav>
-<div id="mobile-menu" class="mobile-menu" role="dialog" aria-label="Menu nawigacji" aria-modal="true" hidden>
-  <button class="mobile-close" aria-label="Zamknij menu">×</button>
-  <ul class="mobile-nav-links" role="list">
-    <li><a href="index.html"${activePage === 'index' ? ' class="active" aria-current="page"' : ''}>Strona główna</a></li>
-    ${pages.map(p => `<li><a href="${p.href}"${p.id === activePage ? ' class="active" aria-current="page"' : ''}>${p.label}</a></li>`).join('')}
-  </ul>
-</div>`;
+  const mobileLinks = pages.map(p => `
+    <a href="${p.href}" ${p.id === activePage ? 'class="active" aria-current="page"' : ''}>
+      ${p.label}
+    </a>`).join('');
 
-  const footerHtml = `
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo" aria-label="SiSi Wrocław – strona główna">
-          <span class="si-white">Si</span><span class="si-gold">Si</span>
+  const footerLinks = pages.map(p => `
+    <a href="${p.href}" class="text-[13px] text-white/40 hover:text-white/80 transition-colors">${p.label}</a>`).join('');
+
+  const navHTML = `
+    <a href="#main" class="skip-link">Przejdź do treści</a>
+    <nav id="main-nav" class="fixed top-0 inset-x-0 z-50 h-16" role="navigation" aria-label="Główna nawigacja">
+      <div class="max-w-[1280px] mx-auto px-6 h-full flex items-center justify-between">
+        <a href="index.html" class="text-[15px] font-bold uppercase tracking-[0.12em]" aria-label="SiSi Wrocław — strona główna">
+          Si<span class="text-[#c9a84c]">Si</span>
         </a>
-        <p>Muzyczna ewolucja w sercu Wrocławia. Piątek i sobota — najlepsza muzyka w mieście.</p>
+        <div class="hidden md:flex items-center gap-9">
+          ${desktopLinks}
+          <a href="rezerwacje.html" class="btn-rsvp text-[11px]">Rezerwuj</a>
+        </div>
+        <button id="hamburger" class="md:hidden flex flex-col gap-[6px] items-end p-2" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="block w-6 h-[1.5px] bg-white transition-all"></span>
+          <span class="block w-6 h-[1.5px] bg-white transition-all"></span>
+          <span class="block w-4 h-[1.5px] bg-white/50 transition-all"></span>
+        </button>
       </div>
-      <div class="footer-col">
-        <h4>Nawigacja</h4>
-        <ul>
-          <li><a href="index.html">Strona główna</a></li>
-          <li><a href="events.html">Wydarzenia</a></li>
-          <li><a href="menu.html">Menu</a></li>
-          <li><a href="rezerwacje.html">Rezerwacje</a></li>
-          <li><a href="o-nas.html">O nas</a></li>
-        </ul>
+    </nav>
+    <div id="mobile-menu" hidden role="dialog" aria-label="Menu mobilne" aria-modal="true">
+      <button id="mobile-close" style="position:absolute;top:1.25rem;right:1.5rem;background:none;border:none;color:rgba(255,255,255,0.4);font-size:2rem;cursor:pointer;line-height:1;" aria-label="Zamknij menu">&times;</button>
+      ${mobileLinks}
+    </div>`;
+
+  const footerHTML = `
+    <footer class="border-t border-white/[0.07] mt-32">
+      <div class="max-w-[1280px] mx-auto px-6 py-16 md:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div class="md:col-span-1">
+            <div class="text-[15px] font-bold uppercase tracking-[0.12em] mb-4">
+              Si<span class="text-[#c9a84c]">Si</span> Wrocław
+            </div>
+            <p class="text-[13px] text-white/35 leading-relaxed">Premium klub muzyczny<br>w centrum Wrocławia.</p>
+          </div>
+          <div class="flex flex-col gap-3">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/22 mb-1">Nawigacja</p>
+            ${footerLinks}
+          </div>
+          <div class="flex flex-col gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/22 mb-1">Kontakt</p>
+            <p class="text-[13px] text-white/40">ul. Świdnicka 1<br>50-000 Wrocław</p>
+            <a href="tel:+48710000000" class="text-[13px] text-white/40 hover:text-white/80 transition-colors mt-1">+48 71 000 0000</a>
+            <a href="mailto:kontakt@sisiwroclaw.pl" class="text-[13px] text-white/40 hover:text-white/80 transition-colors">kontakt@sisiwroclaw.pl</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/22 mb-1">Godziny</p>
+            <p class="text-[13px] text-white/40">Piątek – Sobota<br>20:00 – 04:00</p>
+            <p class="text-[13px] text-white/40 mt-2">Niedziela<br>18:00 – 01:00</p>
+            <div class="flex gap-4 mt-4">
+              <a href="https://www.instagram.com/sisiwroclaw" rel="noopener noreferrer" class="text-[13px] text-white/40 hover:text-white/80 transition-colors">Instagram</a>
+              <a href="https://www.facebook.com/sisiwroclaw" rel="noopener noreferrer" class="text-[13px] text-white/40 hover:text-white/80 transition-colors">Facebook</a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/[0.05] mt-16 pt-8">
+          <p class="text-[11px] text-white/18">&copy; 2026 SiSi Wrocław. Wszelkie prawa zastrzeżone.</p>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>Kontakt</h4>
-        <p>ul. Świdnicka 1<br>50-000 Wrocław</p>
-        <p style="margin-top:12px"><a href="tel:+48710000000">+48 71 000 0000</a></p>
-        <p><a href="mailto:kontakt@sisiwroclaw.pl">kontakt@sisiwroclaw.pl</a></p>
-        <p style="margin-top:12px">Pt–Sb 20:00–04:00<br>Nd 18:00–01:00</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 SiSi Wrocław. Wszelkie prawa zastrzeżone.</p>
-      <p><a href="https://www.instagram.com/sisiwroclaw" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/sisiwroclaw" rel="noopener noreferrer">Facebook</a></p>
-    </div>
-  </div>
-</footer>`;
+    </footer>`;
 
   const navEl = document.getElementById('nav-placeholder');
-  if (navEl) {
-    navEl.innerHTML = navHtml;
-    initHamburger();
-    initNavScroll();
-  }
-
   const footerEl = document.getElementById('footer-placeholder');
-  if (footerEl) footerEl.innerHTML = footerHtml;
+  if (navEl) navEl.innerHTML = navHTML;
+  if (footerEl) footerEl.innerHTML = footerHTML;
+
+  initHamburger();
+  initNavScroll();
 }
 
-/* === HAMBURGER MENU === */
+/* === HAMBURGER === */
 function initHamburger() {
-  const hamburger = document.querySelector('.hamburger');
-  const menu      = document.getElementById('mobile-menu');
-  const close     = document.querySelector('.mobile-close');
+  const hamburger = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  const closeBtn = document.getElementById('mobile-close');
   if (!hamburger || !menu) return;
 
-  const focusableSelectors = 'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])';
-  let focusableEls = [];
+  const focusable = () => Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
 
-  function openMenu() {
+  function open() {
     menu.hidden = false;
     hamburger.setAttribute('aria-expanded', 'true');
-    hamburger.setAttribute('aria-label', 'Zamknij menu');
     document.body.style.overflow = 'hidden';
-    focusableEls = Array.from(menu.querySelectorAll(focusableSelectors));
-    if (focusableEls.length) focusableEls[0].focus();
+    const els = focusable();
+    if (els.length) els[0].focus();
   }
 
-  function closeMenu() {
+  function close() {
     menu.hidden = true;
     hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.setAttribute('aria-label', 'Otwórz menu');
     document.body.style.overflow = '';
     hamburger.focus();
   }
 
-  hamburger.addEventListener('click', () => {
-    menu.hidden ? openMenu() : closeMenu();
-  });
-
-  if (close) close.addEventListener('click', closeMenu);
+  hamburger.addEventListener('click', open);
+  if (closeBtn) closeBtn.addEventListener('click', close);
 
   menu.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key === 'Escape') { close(); return; }
     if (e.key !== 'Tab') return;
-    focusableEls = Array.from(menu.querySelectorAll(focusableSelectors));
-    const first = focusableEls[0];
-    const last  = focusableEls[focusableEls.length - 1];
+    const els = focusable();
+    if (!els.length) return;
+    const first = els[0], last = els[els.length - 1];
     if (e.shiftKey) {
       if (document.activeElement === first) { e.preventDefault(); last.focus(); }
     } else {
-      if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+      if (document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 }
 
-/* === NAV SCROLL BACKGROUND === */
+/* === NAV SCROLL === */
 function initNavScroll() {
   const nav = document.getElementById('main-nav');
   if (!nav) return;
-
-  function update() {
-    if (window.scrollY > 60) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
-  }
-  update();
+  const update = () => nav.classList.toggle('nav-scrolled', window.scrollY > 40);
   window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
-/* === HERO PARALLAX (rAF + ticking flag) === */
-function initParallax() {
+/* === GSAP ANIMATIONS === */
+function initGSAP() {
+  if (typeof gsap === 'undefined') return;
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  // Hero entrance timeline
+  const heroLabel = document.querySelector('.hero-label');
+  const heroTitle = document.querySelector('.hero-title');
+  const heroSub   = document.querySelector('.hero-sub');
+  const heroCtas  = document.querySelector('.hero-ctas');
+  const heroScroll = document.querySelector('.hero-scroll-hint');
+
+  if (heroTitle) {
+    const tl = gsap.timeline({ delay: 0.08 });
+    if (heroLabel)  tl.from(heroLabel,  { opacity: 0, y: 14, duration: 0.65, ease: 'power3.out' }, 0);
+    tl.from(heroTitle, { opacity: 0, y: 44, duration: 0.9, ease: 'power3.out' }, 0.12);
+    if (heroSub)   tl.from(heroSub,    { opacity: 0, y: 24, duration: 0.7, ease: 'power3.out' }, 0.32);
+    if (heroCtas)  tl.from(heroCtas,   { opacity: 0, y: 18, duration: 0.6, ease: 'power3.out' }, 0.46);
+    if (heroScroll) tl.from(heroScroll, { opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.9);
+  }
+
+  // Hero parallax
   const heroBg = document.querySelector('.hero-bg');
-  if (!heroBg) return;
-
-  const MAX_OFFSET = 200;
-  let ticking = false;
-
-  function applyParallax() {
-    const offset = Math.min(window.scrollY * 0.4, MAX_OFFSET);
-    heroBg.style.transform = `translateY(${offset}px)`;
-    ticking = false;
+  if (heroBg && typeof ScrollTrigger !== 'undefined') {
+    gsap.to(heroBg, {
+      y: '28%', ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero-section',
+        start: 'top top', end: 'bottom top', scrub: true,
+      }
+    });
   }
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(applyParallax);
-      ticking = true;
-    }
-  }, { passive: true });
-}
-
-/* === INTERSECTION OBSERVER FADE-INS === */
-function initFadeIns() {
-  const STAGGER_MS = 80;
-
-  if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el    = entry.target;
-        const delay = parseInt(el.dataset.stagger || '0', 10);
-        setTimeout(() => el.classList.add('visible'), delay);
-        observer.unobserve(el);
+  // Scroll reveals
+  if (typeof ScrollTrigger !== 'undefined') {
+    gsap.utils.toArray('.gs-reveal').forEach(el => {
+      gsap.from(el, {
+        opacity: 0, y: 36, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
       });
-    },
-    { threshold: 0.12 }
-  );
+    });
 
-  document.querySelectorAll('.fade-in').forEach((el, i) => {
-    if (!el.dataset.stagger) el.dataset.stagger = String(i * STAGGER_MS);
-    observer.observe(el);
-  });
+    gsap.utils.toArray('.gs-stagger').forEach(container => {
+      const items = Array.from(container.children);
+      if (!items.length) return;
+      gsap.from(items, {
+        opacity: 0, y: 28, stagger: 0.07, duration: 0.65, ease: 'power3.out',
+        scrollTrigger: { trigger: container, start: 'top 82%' }
+      });
+    });
+
+    gsap.utils.toArray('.gs-image').forEach(el => {
+      gsap.from(el, {
+        opacity: 0, scale: 1.04, duration: 1.1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' }
+      });
+    });
+  }
 }
 
-/* === RESERVATION FORM SUCCESS STATE === */
+/* === RESERVATION FORM === */
 function initReservationForm() {
-  const form    = document.getElementById('reservation-form');
-  const success = document.querySelector('.success-container');
+  const form = document.getElementById('reservation-form');
+  if (!form) return;
   const container = document.querySelector('.form-container');
-  if (!form || !success) return;
-
+  const success   = document.querySelector('.success-container');
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (container) container.style.display = 'none';
-    success.classList.add('visible');
-    success.focus();
-    window.scrollTo({ top: success.offsetTop - 100, behavior: 'smooth' });
+    if (success) { success.classList.add('visible'); success.focus(); }
   });
 }
 
 /* === INIT === */
 document.addEventListener('DOMContentLoaded', () => {
-  initParallax();
-  initFadeIns();
+  initGSAP();
   initReservationForm();
 });
