@@ -12,7 +12,7 @@
   <meta property="og:locale" content="pl_PL">
   <link rel="canonical" href="https://sisiwroclaw.pl/rezerwacje.html">
   <link rel="stylesheet" href="./css/style.css">
-  <script>window.tailwind={config:{theme:{extend:{colors:{accent:'#c9a84c','accent-h':'#e0b85a'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}}</script>
+  <script>window.tailwind={config:{theme:{extend:{colors:{accent:'#B5253B','accent-h':'#CE2C46'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}}</script>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
@@ -29,20 +29,20 @@
           <h1 class="text-[clamp(2.6rem,6vw,4.2rem)] font-bold uppercase tracking-tight leading-[1.0] mb-5">
             Zarezerwuj<br>swoje miejsce
           </h1>
-          <p class="text-white/50 leading-relaxed max-w-md">
+          <p class="text-white/48 leading-relaxed max-w-md">
             Stoliki dostępne piątek–sobota od 20:00 i niedziela od 18:00. Miejsca są limitowane — rezerwuj z wyprzedzeniem.
           </p>
         </div>
 
-        <!-- SUCCESS STATE (hidden until form submit) -->
+        <!-- SUCCESS STATE -->
         <div class="success-container" role="alert" aria-live="polite" tabindex="-1">
           <span class="success-icon" aria-hidden="true">✓</span>
           <h2 class="text-2xl font-bold uppercase tracking-tight mb-3">Gotowe!</h2>
           <p class="text-white/55 leading-relaxed mb-2 max-w-xs">
             Twoja rezerwacja dotarła do nas. Odezwiemy się w ciągu 24 godzin.
           </p>
-          <p class="text-[12px] text-white/28 mt-6">
-            W razie pilnych spraw zadzwoń: <a href="tel:+48710000000" class="text-white/45 hover:text-white transition-colors">+48 71 000 0000</a>
+          <p class="text-[12px] text-white/25 mt-6">
+            W razie pilnych spraw zadzwoń: <a href="tel:+48710000000" class="text-white/42 hover:text-white transition-colors">+48 71 000 0000</a>
           </p>
         </div>
 
@@ -50,7 +50,6 @@
         <div class="form-container glass rounded-2xl p-7 md:p-10 gs-reveal">
           <form id="reservation-form" novalidate>
 
-            <!-- NAME + EMAIL -->
             <div class="form-row">
               <div class="form-group">
                 <label for="name">Imię i nazwisko *</label>
@@ -62,13 +61,11 @@
               </div>
             </div>
 
-            <!-- PHONE -->
             <div class="form-group">
               <label for="phone">Numer telefonu</label>
               <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+48 600 000 000">
             </div>
 
-            <!-- DATE + TIME -->
             <div class="form-row">
               <div class="form-group">
                 <label for="date">Data *</label>
@@ -89,7 +86,6 @@
               </div>
             </div>
 
-            <!-- GUESTS -->
             <div class="form-group">
               <label for="guests">Liczba gości *</label>
               <select id="guests" name="guests" required>
@@ -104,7 +100,6 @@
               </select>
             </div>
 
-            <!-- EVENT TYPE -->
             <div class="form-group">
               <label for="event">Okazja</label>
               <select id="event" name="event">
@@ -117,7 +112,6 @@
               </select>
             </div>
 
-            <!-- NOTES -->
             <div class="form-group">
               <label for="notes">Dodatkowe uwagi</label>
               <textarea id="notes" name="notes" rows="3" placeholder="Np. alergie, preferencje miejsca, życzenia specjalne…" style="resize:vertical;min-height:88px;"></textarea>
@@ -135,16 +129,16 @@
         <!-- CONTACT INFO -->
         <div class="mt-14 pt-12 border-t border-white/[0.06] grid grid-cols-1 md:grid-cols-3 gap-8 gs-stagger">
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/25 mb-3">Adres</p>
-            <p class="text-[14px] text-white/55 leading-relaxed">ul. Świdnicka 1<br>50-000 Wrocław</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/22 mb-3">Adres</p>
+            <p class="text-[14px] text-white/50 leading-relaxed">ul. Świdnicka 1<br>50-000 Wrocław</p>
           </div>
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/25 mb-3">Telefon</p>
-            <a href="tel:+48710000000" class="text-[14px] text-white/55 hover:text-white transition-colors">+48 71 000 0000</a>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/22 mb-3">Telefon</p>
+            <a href="tel:+48710000000" class="text-[14px] text-white/50 hover:text-white transition-colors">+48 71 000 0000</a>
           </div>
           <div>
-            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/25 mb-3">Godziny otwarcia</p>
-            <p class="text-[14px] text-white/55 leading-relaxed">Pt–Sob: 20:00–04:00<br>Niedziela: 18:00–01:00</p>
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/22 mb-3">Godziny otwarcia</p>
+            <p class="text-[14px] text-white/50 leading-relaxed">Pt–Sob: 20:00–04:00<br>Niedziela: 18:00–01:00</p>
           </div>
         </div>
 
